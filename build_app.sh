@@ -73,15 +73,15 @@ cat << 'EOF' > "$APP_DIR/Contents/Info.plist"
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.1.0</string>
+	<string>1.1.1</string>
 	<key>CFBundleSupportedPlatforms</key>
 	<array>
 		<string>MacOSX</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>3</string>
+	<string>4</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>14.0</string>
+	<string>12.0</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -171,15 +171,15 @@ cat << 'EOF' > "$EXT_DIR/Contents/Info.plist"
 	<key>CFBundlePackageType</key>
 	<string>XPC!</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.1.0</string>
+	<string>1.1.1</string>
 	<key>CFBundleSupportedPlatforms</key>
 	<array>
 		<string>MacOSX</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>3</string>
+	<string>4</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>14.0</string>
+	<string>12.0</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionAttributes</key>
@@ -223,15 +223,15 @@ cat << 'EOF' > "$PREVIEW_EXT_DIR/Contents/Info.plist"
 	<key>CFBundlePackageType</key>
 	<string>XPC!</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.1.0</string>
+	<string>1.1.1</string>
 	<key>CFBundleSupportedPlatforms</key>
 	<array>
 		<string>MacOSX</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>3</string>
+	<string>4</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>14.0</string>
+	<string>12.0</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionAttributes</key>
@@ -254,17 +254,17 @@ cat << 'EOF' > "$PREVIEW_EXT_DIR/Contents/Info.plist"
 </plist>
 EOF
 
-echo "Compiling Host Application wrapper (Universal arm64 + x86_64, macOS 14.0+)..."
-clang -arch arm64 -arch x86_64 -mmacosx-version-min=14.0 -fobjc-arc -framework Cocoa \
+echo "Compiling Host Application wrapper (Universal arm64 + x86_64, macOS 12.0+)..."
+clang -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 -fobjc-arc -framework Cocoa \
   -o "$APP_DIR/Contents/MacOS/BRAWThumbnailer" main.m
 
-echo "Compiling BlackmagicRawAPIDispatch.cpp (Universal arm64 + x86_64, macOS 14.0+)..."
-clang++ -std=c++11 -arch arm64 -arch x86_64 -mmacosx-version-min=14.0 -fapplication-extension -I"$SDK_PATH" \
+echo "Compiling BlackmagicRawAPIDispatch.cpp (Universal arm64 + x86_64, macOS 12.0+)..."
+clang++ -std=c++11 -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 -fapplication-extension -I"$SDK_PATH" \
   -c "$SDK_PATH/BlackmagicRawAPIDispatch.cpp" \
   -o "$BUILD_DIR/BlackmagicRawAPIDispatch.o"
 
-echo "Compiling QuickLook Thumbnail Extension (Universal arm64 + x86_64, macOS 14.0+)..."
-clang++ -std=c++11 -ObjC++ -arch arm64 -arch x86_64 -mmacosx-version-min=14.0 -fobjc-arc -fapplication-extension -e _NSExtensionMain \
+echo "Compiling QuickLook Thumbnail Extension (Universal arm64 + x86_64, macOS 12.0+)..."
+clang++ -std=c++11 -ObjC++ -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 -fobjc-arc -fapplication-extension -e _NSExtensionMain \
   -I"$SDK_PATH" \
   BRAWThumbnailProvider.mm \
   "$BUILD_DIR/BlackmagicRawAPIDispatch.o" \
@@ -277,8 +277,8 @@ clang++ -std=c++11 -ObjC++ -arch arm64 -arch x86_64 -mmacosx-version-min=14.0 -f
   -framework QuickLookThumbnailing \
   -o "$EXT_DIR/Contents/MacOS/BRAWThumbnailExtension"
 
-echo "Compiling QuickLook Preview Extension (Universal arm64 + x86_64, macOS 14.0+)..."
-clang++ -std=c++11 -ObjC++ -arch arm64 -arch x86_64 -mmacosx-version-min=14.0 -fobjc-arc -fapplication-extension -e _NSExtensionMain \
+echo "Compiling QuickLook Preview Extension (Universal arm64 + x86_64, macOS 12.0+)..."
+clang++ -std=c++11 -ObjC++ -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 -fobjc-arc -fapplication-extension -e _NSExtensionMain \
   -I"$SDK_PATH" \
   BRAWPreviewViewController.mm \
   "$BUILD_DIR/BlackmagicRawAPIDispatch.o" \
@@ -292,12 +292,11 @@ clang++ -std=c++11 -ObjC++ -arch arm64 -arch x86_64 -mmacosx-version-min=14.0 -f
   -framework QuickLookUI \
   -o "$PREVIEW_EXT_DIR/Contents/MacOS/BRAWPreviewExtension"
 
-# Bundle BlackmagicRawAPI.framework (prefer Blackmagic RAW Player 6.1)
+# Bundle BlackmagicRawAPI.framework matching SDK headers (5.1)
 FRAMEWORK_SRC=""
 FRAMEWORK_PATHS=(
-    "/Applications/Blackmagic RAW/Blackmagic RAW Player.app/Contents/Frameworks/BlackmagicRawAPI.framework"
     "/Applications/Blackmagic RAW/Blackmagic RAW SDK/Mac/Libraries/BlackmagicRawAPI.framework"
-    "/Applications/DaVinci Resolve/DaVinci Resolve.app/Contents/Frameworks/BlackmagicRawAPI.framework"
+    "/Applications/Blackmagic RAW SDK/Mac/Libraries/BlackmagicRawAPI.framework"
 )
 for p in "${FRAMEWORK_PATHS[@]}"; do
     if [ -d "$p" ]; then
@@ -311,7 +310,7 @@ if [ -n "$FRAMEWORK_SRC" ]; then
     cp -a "$FRAMEWORK_SRC" "$EXT_DIR/Contents/Frameworks/"
     cp -a "$FRAMEWORK_SRC" "$PREVIEW_EXT_DIR/Contents/Frameworks/"
 else
-    echo "Error: BlackmagicRawAPI.framework not found in standard search paths!"
+    echo "Error: Matching Blackmagic RAW SDK BlackmagicRawAPI.framework not found!"
     exit 1
 fi
 

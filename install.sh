@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install.sh - One-line installer/updater for BRAW Thumbnailer (macOS 14.0+)
+# install.sh - One-line installer/updater for BRAW Thumbnailer (macOS 12.0+)
 set -euo pipefail
 
 REPO="Matts2145/braw-thumbnailer"
@@ -26,8 +26,8 @@ fi
 
 OS_VER="$(sw_vers -productVersion)"
 OS_MAJOR="${OS_VER%%.*}"
-if [ "$OS_MAJOR" -lt 14 ] 2>/dev/null; then
-    echo "Warning: macOS $OS_VER detected. BRAW Thumbnailer requires macOS 14.0 (Sonoma) or later."
+if [ "$OS_MAJOR" -lt 12 ] 2>/dev/null; then
+    echo "Warning: macOS $OS_VER detected. BRAW Thumbnailer requires macOS 12.0 (Monterey) or later."
 fi
 
 echo "==> Checking latest release on GitHub ($REPO)..."

@@ -149,9 +149,7 @@ public:
         if (extFrameworksURL) {
             searchPaths.push_back((__bridge CFStringRef)extFrameworksURL.path);
         }
-        searchPaths.push_back(CFSTR("/Applications/Blackmagic RAW/Blackmagic RAW Player.app/Contents/Frameworks"));
         searchPaths.push_back(CFSTR("/Applications/Blackmagic RAW/Blackmagic RAW SDK/Mac/Libraries"));
-        searchPaths.push_back(CFSTR("/Applications/DaVinci Resolve/DaVinci Resolve.app/Contents/Frameworks"));
 
         do
         {
@@ -215,6 +213,7 @@ public:
 
             os_log_info(BRAWExtensionLog(), "[BRAWExtension] Flushing jobs...");
             codec->FlushJobs();
+            codec->SetCallback(nullptr);
             os_log_info(BRAWExtensionLog(), "[BRAWExtension] Flush complete.");
 
         } while (0);

@@ -385,6 +385,7 @@ static NSString *FormatSeconds(double seconds)
     }
 
     _codec->FlushJobs();
+    _codec->SetCallback(nullptr);
     return decodedImage;
 }
 
@@ -422,9 +423,7 @@ static NSString *FormatSeconds(double seconds)
         if (extFrameworksURL) {
             searchPaths.push_back((__bridge CFStringRef)extFrameworksURL.path);
         }
-        searchPaths.push_back(CFSTR("/Applications/Blackmagic RAW/Blackmagic RAW Player.app/Contents/Frameworks"));
         searchPaths.push_back(CFSTR("/Applications/Blackmagic RAW/Blackmagic RAW SDK/Mac/Libraries"));
-        searchPaths.push_back(CFSTR("/Applications/DaVinci Resolve/DaVinci Resolve.app/Contents/Frameworks"));
 
         for (CFStringRef path : searchPaths) {
             strongSelf->_factory = CreateBlackmagicRawFactoryInstanceFromPath(path);

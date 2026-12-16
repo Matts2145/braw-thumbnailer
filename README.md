@@ -7,7 +7,7 @@ A free, native macOS Finder Quick Look thumbnail (`QLThumbnailProvider`) and Spa
 
 ## Requirements
 
-- **macOS 14.0 Sonoma or later** (Universal Binary: **Apple Silicon & Intel**)
+- **macOS 12.0 Monterey or later** (Universal Binary: **Apple Silicon & Intel**)
 
 ## Quick Install / Update (1-Line Command — Recommended)
 
@@ -25,7 +25,7 @@ This automatically downloads the latest release `.dmg`, installs `BRAWThumbnaile
 
 ## Manual DMG Install
 
-1. Download **`BRAWThumbnailer-1.1.0.dmg`** from the [Releases](../../releases) page and open it.
+1. Download **`BRAWThumbnailer-1.1.1.dmg`** from the [Releases](../../releases) page and open it.
 2. Drag **`BRAWThumbnailer.app`** into the **Applications** shortcut inside the disk image.
 3. Because this app is **ad-hoc signed** (no paid Apple Developer certificate), macOS Gatekeeper quarantines downloads from the internet (and right-click → Open alone often leaves quarantine on the nested `.appex` extensions). Clear quarantine in Terminal:
    ```bash
@@ -53,7 +53,7 @@ cd braw-thumbnailer
 ./build_app.sh
 ```
 
-This compiles Universal (`arm64` + `x86_64`) macOS 14.0+ binaries for `BRAWThumbnailer.app` and both Quick Look extensions, embeds `BlackmagicRawAPI.framework`, ad-hoc signs inside-out with App Sandbox entitlements, installs to `/Applications/BRAWThumbnailer.app`, registers both extensions, and resets Quick Look caches.
+This compiles Universal (`arm64` + `x86_64`) macOS 12.0+ binaries for `BRAWThumbnailer.app` and both Quick Look extensions, embeds `BlackmagicRawAPI.framework`, ad-hoc signs inside-out with App Sandbox entitlements, installs to `/Applications/BRAWThumbnailer.app`, registers both extensions, and resets Quick Look caches.
 
 To also generate a distributable `.dmg`:
 
