@@ -1,0 +1,6 @@
+.DS_Store
+*.dmg
+*.app/
+*.appex/
+*.o
+build/
