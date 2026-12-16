@@ -9,7 +9,21 @@ A free, native macOS Finder Quick Look thumbnail (`QLThumbnailProvider`) and Spa
 
 - **macOS 14.0 Sonoma or later** (Universal Binary: **Apple Silicon & Intel**)
 
-## Install from Release (Recommended)
+## Quick Install / Update (1-Line Command — Recommended)
+
+Open **Terminal** (`Cmd + Space`, type `Terminal`) and paste:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Matts2145/braw-thumbnailer/main/install.sh | bash
+```
+
+This automatically downloads the latest release `.dmg`, installs `BRAWThumbnailer.app` into `/Applications`, clears Gatekeeper quarantine, registers both extensions, refreshes Finder & Quick Look caches, and opens System Settings right to the Quick Look toggles.
+
+1. Enable **both** extensions under Quick Look in the System Settings window that opens:
+   - **macOS 15+ / 26+:** **General → Login Items & Extensions → Quick Look (i)** → toggle **On** **BRAW Thumbnailer** AND **BRAW Quick Look Preview**.
+   - **macOS 14 Sonoma:** **Privacy & Security → Extensions → Quick Look** → check both.
+
+## Manual DMG Install
 
 1. Download **`BRAWThumbnailer-1.1.0.dmg`** from the [Releases](../../releases) page and open it.
 2. Drag **`BRAWThumbnailer.app`** into the **Applications** shortcut inside the disk image.
