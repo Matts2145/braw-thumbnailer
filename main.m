@@ -86,7 +86,7 @@ int main(int argc, const char * argv[]) {
     @autoreleasepool {
         NSString *bundleVersion = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
         if (![bundleVersion isKindOfClass:[NSString class]] || bundleVersion.length == 0) {
-            bundleVersion = @"1.0.1";
+            bundleVersion = @"1.1.0";
         }
 
         // Optional headless check mode: BRAWThumbnailer --check-update [overrideCurrentVersion]
@@ -160,12 +160,12 @@ int main(int argc, const char * argv[]) {
 
             [alert setMessageText:[NSString stringWithFormat:@"BRAW Thumbnailer v%@", bundleVersion]];
             [alert setInformativeText:[NSString stringWithFormat:
-                @"To enable native Finder thumbnails for .braw video files:\n\n"
+                @"To enable Finder thumbnails and Spacebar Quick Look for .braw files:\n\n"
                 @"1. Make sure BRAWThumbnailer.app is inside /Applications.\n"
-                @"2. Enable \"BRAW Thumbnailer\" in System Settings:\n"
+                @"2. Enable BOTH \"BRAW Thumbnailer\" AND \"BRAW Quick Look Preview\" in System Settings:\n"
                 @"   • macOS 15+ / 26+: General -> Login Items & Extensions -> Quick Look (i)\n"
                 @"   • macOS 14 Sonoma: Privacy & Security -> Extensions -> Quick Look\n\n"
-                @"After enabling it, relaunch Finder (or duplicate a .braw file) to refresh cached icons.\n\n"
+                @"After enabling both, relaunch Finder (or duplicate a .braw file) to refresh cached icons.\n\n"
                 @"%@", updateStatus]];
             [alert addButtonWithTitle:@"Open Extension Settings"];
             [alert addButtonWithTitle:@"View on GitHub"];

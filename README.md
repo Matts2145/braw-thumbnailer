@@ -1,6 +1,9 @@
 # BRAW Thumbnailer
 
-A free, native macOS Finder Quick Look thumbnail extension (`QLThumbnailProvider`) for **Blackmagic RAW** (`.braw` / `.braw2`) video files. It decodes the middle frame of each clip on the CPU so `.braw` files show frame stills in Finder Icon View, Column View, and Quick Look previews without paid subscriptions.
+A free, native macOS Finder Quick Look thumbnail (`QLThumbnailProvider`) and Spacebar preview (`QLPreviewingController`) app for **Blackmagic RAW** (`.braw` / `.braw2`) video files.
+
+- **Finder Thumbnails:** Automatically renders middle-frame video stills in Icon View and Column View.
+- **Spacebar Quick Look Preview:** Press Spacebar on any `.braw` file in Finder for a large preview window with **Play / Pause**, interactive frame scrubbing, and resolution/FPS/duration/camera metadata — even without Blackmagic RAW Player or DaVinci Resolve installed.
 
 ## Requirements
 
@@ -8,16 +11,18 @@ A free, native macOS Finder Quick Look thumbnail extension (`QLThumbnailProvider
 
 ## Install from Release (Recommended)
 
-1. Download **`BRAWThumbnailer-1.0.1.dmg`** from the [Releases](../../releases) page and open it.
+1. Download **`BRAWThumbnailer-1.1.0.dmg`** from the [Releases](../../releases) page and open it.
 2. Drag **`BRAWThumbnailer.app`** into the **Applications** shortcut inside the disk image.
-3. Because this app is **ad-hoc signed** (no paid Apple Developer certificate), macOS Gatekeeper quarantines downloads from the internet (and right-click → Open alone often leaves quarantine on the nested `.appex` extension). Clear quarantine on both the app and extension in Terminal:
+3. Because this app is **ad-hoc signed** (no paid Apple Developer certificate), macOS Gatekeeper quarantines downloads from the internet (and right-click → Open alone often leaves quarantine on the nested `.appex` extensions). Clear quarantine in Terminal:
    ```bash
    xattr -cr /Applications/BRAWThumbnailer.app
    ```
-4. Open **`BRAWThumbnailer.app`** once from `/Applications` to register it.
-5. Enable **BRAW Thumbnailer** in **System Settings**:
-   - **macOS 15+ / 26+:** **System Settings → General → Login Items & Extensions**, scroll to **Extensions**, click **(i)** next to **Quick Look**, and toggle **BRAW Thumbnailer** **On**.
-   - **macOS 14 Sonoma:** **System Settings → Privacy & Security → Extensions → Quick Look**, and check **BRAW Thumbnailer**.
+4. Open **`BRAWThumbnailer.app`** once from `/Applications` to register both extensions.
+5. Enable **both** extensions in **System Settings**:
+   - **macOS 15+ / 26+:** **System Settings → General → Login Items & Extensions**, scroll to **Extensions**, click **(i)** next to **Quick Look**, and toggle **On** both:
+     - **BRAW Thumbnailer** *(Finder thumbnails)*
+     - **BRAW Quick Look Preview** *(Spacebar preview)*
+   - **macOS 14 Sonoma:** **System Settings → Privacy & Security → Extensions → Quick Look**, and check both **BRAW Thumbnailer** and **BRAW Quick Look Preview**.
 6. If Finder still displays generic icons for folders you already viewed, relaunch Finder (`killall Finder` or `Option` + right-click Finder in the Dock → **Relaunch**) or press `Cmd + D` on a clip to test a fresh file.
 
 ## Build from Source
@@ -34,7 +39,7 @@ cd braw-thumbnailer
 ./build_app.sh
 ```
 
-This compiles Universal (`arm64` + `x86_64`) macOS 14.0+ binaries for `BRAWThumbnailer.app`, embeds `BlackmagicRawAPI.framework`, ad-hoc signs inside-out with App Sandbox entitlements, installs to `/Applications/BRAWThumbnailer.app`, registers the extension, and resets Quick Look caches.
+This compiles Universal (`arm64` + `x86_64`) macOS 14.0+ binaries for `BRAWThumbnailer.app` and both Quick Look extensions, embeds `BlackmagicRawAPI.framework`, ad-hoc signs inside-out with App Sandbox entitlements, installs to `/Applications/BRAWThumbnailer.app`, registers both extensions, and resets Quick Look caches.
 
 To also generate a distributable `.dmg`:
 
@@ -42,15 +47,15 @@ To also generate a distributable `.dmg`:
 ./build_dmg.sh
 ```
 
-Remember to enable **BRAW Thumbnailer** under System Settings afterward.
+Remember to enable **BRAW Thumbnailer** and **BRAW Quick Look Preview** under System Settings afterward.
 
 ## Checking for Updates
 
-Opening **`BRAWThumbnailer.app`** from `/Applications` automatically checks GitHub Releases for newer versions and offers a **Download Update** button when an update is available. The background Quick Look extension itself remains completely offline and never accesses the network.
+Opening **`BRAWThumbnailer.app`** from `/Applications` automatically checks GitHub Releases for newer versions and offers a **Download Update** button when an update is available. The background Quick Look extensions themselves remain completely offline and never access the network.
 
 ## Note on Code Signing
 
-macOS requires App Extensions (`.appex`) to be code-signed and sandboxed. This project uses macOS's built-in ad-hoc signing (`codesign -s -`) with `com.apple.security.app-sandbox` and `com.apple.security.files.user-selected.read-only` entitlements so anyone can build and run it for free without a paid Apple Developer Program membership.
+macOS requires App Extensions (`.appex`) to be code-signed and sandboxed. This project uses macOS's built-in ad-hoc signing (`codesign -s -`) with App Sandbox entitlements so anyone can build and run it for free without a paid Apple Developer Program membership.
 
 ## License & Trademarks
 
