@@ -67,15 +67,15 @@ cat << 'EOF' > "$APP_DIR/Contents/Info.plist"
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>1.0.1</string>
 	<key>CFBundleSupportedPlatforms</key>
 	<array>
 		<string>MacOSX</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>12.0</string>
+	<string>14.0</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -91,6 +91,53 @@ cat << 'EOF' > "$APP_DIR/Contents/Info.plist"
 				<string>com.blackmagic-design.braw2-movie</string>
 				<string>com.blackmagicdesign.braw</string>
 			</array>
+		</dict>
+	</array>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.blackmagic-design.braw-movie</string>
+			<key>UTTypeDescription</key>
+			<string>Blackmagic Design Raw Movie</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.movie</string>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>braw</string>
+				</array>
+				<key>public.mime-type</key>
+				<array>
+					<string>movie/x-braw</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.blackmagic-design.braw2-movie</string>
+			<key>UTTypeDescription</key>
+			<string>Blackmagic Design Raw Movie</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.movie</string>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>braw2</string>
+				</array>
+				<key>public.mime-type</key>
+				<array>
+					<string>movie/x-braw</string>
+				</array>
+			</dict>
 		</dict>
 	</array>
 </dict>
@@ -118,15 +165,15 @@ cat << 'EOF' > "$EXT_DIR/Contents/Info.plist"
 	<key>CFBundlePackageType</key>
 	<string>XPC!</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>1.0.1</string>
 	<key>CFBundleSupportedPlatforms</key>
 	<array>
 		<string>MacOSX</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>12.0</string>
+	<string>14.0</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionAttributes</key>
@@ -149,16 +196,17 @@ cat << 'EOF' > "$EXT_DIR/Contents/Info.plist"
 </plist>
 EOF
 
-echo "Compiling Host Application wrapper..."
-clang -fobjc-arc -framework Cocoa -o "$APP_DIR/Contents/MacOS/BRAWThumbnailer" main.m
+echo "Compiling Host Application wrapper (Universal arm64 + x86_64, macOS 14.0+)..."
+clang -arch arm64 -arch x86_64 -mmacosx-version-min=14.0 -fobjc-arc -framework Cocoa \
+  -o "$APP_DIR/Contents/MacOS/BRAWThumbnailer" main.m
 
-echo "Compiling BlackmagicRawAPIDispatch.cpp..."
-clang++ -std=c++11 -fapplication-extension -I"$SDK_PATH" \
+echo "Compiling BlackmagicRawAPIDispatch.cpp (Universal arm64 + x86_64, macOS 14.0+)..."
+clang++ -std=c++11 -arch arm64 -arch x86_64 -mmacosx-version-min=14.0 -fapplication-extension -I"$SDK_PATH" \
   -c "$SDK_PATH/BlackmagicRawAPIDispatch.cpp" \
   -o "$BUILD_DIR/BlackmagicRawAPIDispatch.o"
 
-echo "Compiling QuickLook Extension..."
-clang++ -std=c++11 -ObjC++ -fobjc-arc -fapplication-extension -e _NSExtensionMain \
+echo "Compiling QuickLook Extension (Universal arm64 + x86_64, macOS 14.0+)..."
+clang++ -std=c++11 -ObjC++ -arch arm64 -arch x86_64 -mmacosx-version-min=14.0 -fobjc-arc -fapplication-extension -e _NSExtensionMain \
   -I"$SDK_PATH" \
   BRAWThumbnailProvider.mm \
   "$BUILD_DIR/BlackmagicRawAPIDispatch.o" \
@@ -210,7 +258,7 @@ if [ -d "$LIBS_DIR" ]; then
 fi
 codesign -s - --force "$INSTALL_EXT/Contents/Frameworks/BlackmagicRawAPI.framework"
 codesign -s - --entitlements "$DIR/entitlements.plist" --force "$INSTALL_EXT"
-codesign -s - --entitlements "$DIR/entitlements.plist" --force "$INSTALL_APP"
+codesign -s - --entitlements "$DIR/app_entitlements.plist" --force "$INSTALL_APP"
 
 echo "Verifying code signature..."
 codesign --verify --deep --strict --verbose=2 "$INSTALL_APP"
