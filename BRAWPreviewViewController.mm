@@ -128,6 +128,15 @@ static NSString *FormatSeconds(double seconds)
     return [NSString stringWithFormat:@"%02ld:%02ld", (long)mins, (long)secs];
 }
 
+@interface BRAWAspectImageView : NSImageView
+@end
+
+@implementation BRAWAspectImageView
+- (NSSize)intrinsicContentSize {
+    return NSMakeSize(NSViewNoIntrinsicMetric, NSViewNoIntrinsicMetric);
+}
+@end
+
 @interface BRAWPreviewViewController () {
     dispatch_queue_t _decodeQueue;
     IBlackmagicRawFactory* _factory;
@@ -195,11 +204,15 @@ static NSString *FormatSeconds(double seconds)
         CGColorRelease(bgColor);
     }
 
-    _imageView = [[NSImageView alloc] initWithFrame:NSMakeRect(0, s_controlBarHeight, 800, 480 - s_controlBarHeight)];
+    _imageView = [[BRAWAspectImageView alloc] initWithFrame:NSMakeRect(0, s_controlBarHeight, 800, 480 - s_controlBarHeight)];
     _imageView.translatesAutoresizingMaskIntoConstraints = NO;
     _imageView.imageScaling = NSImageScaleProportionallyUpOrDown;
     _imageView.imageAlignment = NSImageAlignCenter;
     _imageView.animates = NO;
+    [_imageView setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
+    [_imageView setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationVertical];
+    [_imageView setContentCompressionResistancePriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
+    [_imageView setContentCompressionResistancePriority:1 forOrientation:NSLayoutConstraintOrientationVertical];
     [root addSubview:_imageView];
 
     _controlBar = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 800, s_controlBarHeight)];
@@ -259,7 +272,7 @@ static NSString *FormatSeconds(double seconds)
 
         [_scrubber.leadingAnchor constraintEqualToAnchor:_playButton.trailingAnchor constant:10.0],
         [_scrubber.centerYAnchor constraintEqualToAnchor:_controlBar.centerYAnchor],
-        [_scrubber.widthAnchor constraintGreaterThanOrEqualToConstant:160.0],
+        [_scrubber.widthAnchor constraintGreaterThanOrEqualToConstant:100.0],
 
         [_infoLabel.leadingAnchor constraintEqualToAnchor:_scrubber.trailingAnchor constant:12.0],
         [_infoLabel.trailingAnchor constraintEqualToAnchor:_controlBar.trailingAnchor constant:-14.0],
@@ -268,7 +281,7 @@ static NSString *FormatSeconds(double seconds)
 
     [_scrubber setContentHuggingPriority:NSLayoutPriorityDefaultLow forOrientation:NSLayoutConstraintOrientationHorizontal];
     [_infoLabel setContentHuggingPriority:NSLayoutPriorityRequired forOrientation:NSLayoutConstraintOrientationHorizontal];
-    [_infoLabel setContentCompressionResistancePriority:NSLayoutPriorityRequired forOrientation:NSLayoutConstraintOrientationHorizontal];
+    [_infoLabel setContentCompressionResistancePriority:NSLayoutPriorityDefaultLow forOrientation:NSLayoutConstraintOrientationHorizontal];
 
     self.view = root;
 }
@@ -519,8 +532,8 @@ static NSString *FormatSeconds(double seconds)
                 contentH = maxH;
                 contentW = floor(contentH * aspect);
             }
-            contentW = MAX(480.0, contentW);
-            contentH = MAX(280.0, contentH) + s_controlBarHeight;
+            contentW = MAX(520.0, contentW);
+            contentH = MAX(320.0, contentH) + s_controlBarHeight;
             strongSelf.preferredContentSize = NSMakeSize(contentW, contentH);
 
             if (frameCount <= 1) {

@@ -25,7 +25,7 @@ This automatically downloads the latest release `.dmg`, installs `BRAWThumbnaile
 
 ## Manual DMG Install
 
-1. Download **`BRAWThumbnailer-1.1.1.dmg`** from the [Releases](../../releases) page and open it.
+1. Download **`BRAWThumbnailer-1.1.2.dmg`** from the [Releases](../../releases) page and open it.
 2. Drag **`BRAWThumbnailer.app`** into the **Applications** shortcut inside the disk image.
 3. Because this app is **ad-hoc signed** (no paid Apple Developer certificate), macOS Gatekeeper quarantines downloads from the internet (and right-click → Open alone often leaves quarantine on the nested `.appex` extensions). Clear quarantine in Terminal:
    ```bash

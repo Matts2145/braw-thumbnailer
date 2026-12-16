@@ -86,7 +86,7 @@ int main(int argc, const char * argv[]) {
     @autoreleasepool {
         NSString *bundleVersion = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
         if (![bundleVersion isKindOfClass:[NSString class]] || bundleVersion.length == 0) {
-            bundleVersion = @"1.1.1";
+            bundleVersion = @"1.1.2";
         }
 
         // Optional headless check mode: BRAWThumbnailer --check-update [overrideCurrentVersion]

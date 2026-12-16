@@ -5,7 +5,7 @@ set -euo pipefail
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 cd "$DIR"
 
-VERSION="1.1.1"
+VERSION="1.1.2"
 APP_NAME="BRAWThumbnailer.app"
 INSTALL_APP="/Applications/$APP_NAME"
 STAGING_DIR="/tmp/BRAWThumbnailer_dmg_staging"
@@ -22,7 +22,7 @@ cp -a "$INSTALL_APP" "$STAGING_DIR/"
 ln -s /Applications "$STAGING_DIR/Applications"
 
 cat << 'EOF' > "$STAGING_DIR/README.txt"
-BRAW Thumbnailer 1.1.1 - Native Finder Thumbnails & Spacebar Quick Look for .braw
+BRAW Thumbnailer 1.1.2 - Native Finder Thumbnails & Spacebar Quick Look for .braw
 
 Installation:
 1. Drag BRAWThumbnailer.app into the Applications shortcut next to it.
